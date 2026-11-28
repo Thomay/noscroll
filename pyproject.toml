@@ -1,0 +1,64 @@
+[project]
+name = "noscrolling"
+version = "0.1.0"
+description = "Watches your webcam and roasts you when you look down at your phone for too long."
+readme = "README.md"
+authors = [
+    { name = "Thomay" }
+]
+# Our code is MIT; the bundled MediaPipe model is Apache-2.0.
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "src/noscrolling/models/LICENSE"]
+requires-python = ">=3.11"
+keywords = ["webcam", "doomscrolling", "focus", "productivity", "mediapipe"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "mediapipe>=1.2,<2",
+    "numpy>=1.26",
+    "opencv-contrib-python>=4.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Thomay/noscroll"
+Repository = "https://github.com/Thomay/noscroll"
+Issues = "https://github.com/Thomay/noscroll/issues"
+
+[project.scripts]
+noscrolling = "noscrolling.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# Dry-run uploads: `uv publish --index testpypi`
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
